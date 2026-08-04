@@ -7,7 +7,7 @@ import shutil
 from pathlib import Path
 
 
-IMG_PREFIX = re.compile(r"^IMG-", re.IGNORECASE)
+IMG_PREFIX = re.compile(r"^IMG[-_]", re.IGNORECASE)
 
 
 def unique_destination(destination, source):
@@ -31,7 +31,7 @@ def main():
     parser = argparse.ArgumentParser(
         description=(
             "Move date-named files from 4.compressed/unknown-year into "
-            "their year folders."
+            "their year folders after stripping IMG- or IMG_ prefixes."
         )
     )
     parser.add_argument("--base", default="/mnt/backups-4TB/Photos")
