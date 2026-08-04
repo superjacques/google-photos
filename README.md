@@ -129,7 +129,7 @@ Images:
 
 Videos:
 
-- Preserve aspect ratio with a maximum long edge of 960 pixels.
+- Preserve aspect ratio with a maximum long edge of 640 pixels.
 - Videos up to 60 seconds target a maximum of 5 MB.
 - Videos longer than 60 seconds target a maximum of 10 MB.
 - Prefer compatible MP4 output.
@@ -176,15 +176,16 @@ listed in `reports/unknown-year-cleanup.csv`.
 
 ### scripts/12-recompress-videos.py
 
-Recompresses the existing videos under `4.compressed/` with the video policy
-above. It previews by default and writes `reports/video-recompression-12.csv`:
+Recompresses the existing videos under `4.compressed/` with a 640px maximum
+long edge and the video policy above. It previews by default and writes
+`reports/video-recompression-12.csv`:
 
     scripts/12-recompress-videos.py
     scripts/12-recompress-videos.py --apply
 
 ### scripts/13-recompress-photos.py
 
-Recompresses photos under `4.compressed/` with a 1600px maximum long edge,
+Recompresses photos under `4.compressed/` with a 1200px maximum long edge,
 preserving aspect ratio and using medium JPEG quality. It previews by default:
 
     scripts/13-recompress-photos.py

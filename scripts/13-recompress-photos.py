@@ -60,7 +60,7 @@ def recompress(source, destination, max_edge, quality):
 def main():
     parser = argparse.ArgumentParser(description="Recompress oversized photos in 4.compressed.")
     parser.add_argument("--base", default="/mnt/backups-4TB/Photos")
-    parser.add_argument("--max-long-edge", type=int, default=1600)
+    parser.add_argument("--max-long-edge", type=int, default=1200)
     parser.add_argument("--quality", type=int, default=23)
     parser.add_argument("--reencode-all", action="store_true")
     parser.add_argument("--apply", action="store_true", help="Replace photos; otherwise preview only.")

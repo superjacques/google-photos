@@ -75,7 +75,7 @@ def main():
     parser.add_argument("--short-seconds", type=float, default=60)
     parser.add_argument("--short-max-mb", type=float, default=5)
     parser.add_argument("--long-max-mb", type=float, default=10)
-    parser.add_argument("--max-long-edge", type=int, default=960)
+    parser.add_argument("--max-long-edge", type=int, default=640)
     parser.add_argument("--apply", action="store_true", help="Replace videos; otherwise preview only.")
     args = parser.parse_args()
 
