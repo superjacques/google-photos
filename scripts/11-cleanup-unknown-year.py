@@ -90,8 +90,8 @@ def main():
         )
     )
     parser.add_argument("--base", default="/mnt/backups-4TB/Photos")
-    parser.add_argument("--start-year", type=int, default=2010)
-    parser.add_argument("--end-year", type=int, default=2026)
+    parser.add_argument("--start-year", type=int, default=2000)
+    parser.add_argument("--end-year", type=int, default=datetime.now().year)
     parser.add_argument(
         "--apply",
         action="store_true",

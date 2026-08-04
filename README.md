@@ -164,9 +164,9 @@ Optional cleanup for files remaining directly under `4.compressed/unknown-year`.
 It first reads the file metadata “Date Taken” value and prepends it as
 `YYYYMMDD-` when available. It then strips a leading `IMG-` or `IMG_`,
 recognizes years from the first four filename characters, and moves files dated
-2010 through 2026 into the matching year folder. Files without a target year
-remain in `unknown-year`, but keep the cleaned filename. It is dry-run by
-default:
+2000 through the current year into the matching year folder. Files without a
+usable date or target year remain in `unknown-year`, but keep the cleaned
+filename. It is dry-run by default:
 
     scripts/11-cleanup-unknown-year.py
     scripts/11-cleanup-unknown-year.py --apply
