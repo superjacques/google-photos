@@ -70,6 +70,7 @@ Run the numbered scripts in this order:
     scripts/11-cleanup-unknown-year.py
     scripts/12-recompress-videos.py
     scripts/13-recompress-photos.py
+    scripts/14-apply-upload-metadata.py
 
 `scripts/2-inventory-standalone.py` is a non-cached inventory alternative. It is
 kept for manual use, but is not part of the normal run sequence.
@@ -194,6 +195,16 @@ preserving aspect ratio and using medium JPEG quality. It previews by default:
 Use `--reencode-all` to apply the medium-quality JPEG settings to every photo,
 not only photos exceeding the long-edge limit. The report is written to
 `reports/photo-recompression-13.csv`.
+
+### scripts/14-apply-upload-metadata.py
+
+Applies a folder-year-consistent EXIF date to photos under `4.compressed/` and
+copies usable Takeout GPS metadata when available. It previews by default:
+
+    scripts/14-apply-upload-metadata.py
+    scripts/14-apply-upload-metadata.py --apply
+
+The report is written to `reports/upload-metadata-14.csv`.
 
 
 ### scripts/9-prune-prefix-duplicates.py
