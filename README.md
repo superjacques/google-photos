@@ -161,9 +161,10 @@ using `4.compressed/` as the final upload set. Do not delete anything from
 ### scripts/11-cleanup-unknown-year.py
 
 Optional cleanup for files remaining directly under `4.compressed/unknown-year`.
-It strips a leading `IMG-` or `IMG_`, recognizes years from the first four
-filename characters, and moves files dated 2010 through 2026 into the matching
-year folder. It is dry-run by default:
+It strips a leading `IMG-` or `IMG_` from every file. It then recognizes years
+from the first four filename characters and moves files dated 2010 through
+2026 into the matching year folder. Files without a target year remain in
+`unknown-year`, but keep the cleaned filename. It is dry-run by default:
 
     scripts/11-cleanup-unknown-year.py
     scripts/11-cleanup-unknown-year.py --apply

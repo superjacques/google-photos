@@ -64,10 +64,21 @@ def main():
         except ValueError:
             year = None
 
-        if year is None or not args.start_year <= year <= args.end_year:
+        if year is not None and args.start_year <= year <= args.end_year:
+            destination = unique_destination(
+                base / "4.compressed" / str(year) / normalized_name,
+                source,
+            )
+            action = "move" if args.apply else "would-move"
+            reason = "target year recognized"
+        elif normalized_name != source.name:
+            destination = unique_destination(unknown_year / normalized_name, source)
+            action = "normalize" if args.apply else "would-normalize"
+            reason = "IMG prefix stripped; no target year recognized"
+        else:
             rows.append({
                 "action": "skip",
-                "reason": "first four characters are not a target year",
+                "reason": "no IMG prefix and no target year recognized",
                 "year": "",
                 "source": str(source),
                 "target": "",
@@ -76,19 +87,14 @@ def main():
             counts["skip"] = counts.get("skip", 0) + 1
             continue
 
-        destination = unique_destination(
-            base / "4.compressed" / str(year) / normalized_name,
-            source,
-        )
-        action = "move" if args.apply else "would-move"
         destination.parent.mkdir(parents=True, exist_ok=True) if args.apply else None
         if args.apply:
             shutil.move(str(source), str(destination))
 
         rows.append({
             "action": action,
-            "reason": "target year recognized",
-            "year": str(year),
+            "reason": reason,
+            "year": str(year) if year is not None and args.start_year <= year <= args.end_year else "",
             "source": str(source),
             "target": str(destination),
             "bytes": destination.stat().st_size if args.apply else source.stat().st_size,
