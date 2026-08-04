@@ -50,8 +50,8 @@ def compress_image(src, dest):
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-i", str(src),
         "-map_metadata", "0",
-        "-vf", "scale='min(1920,iw)':-2",
-        "-q:v", "18",
+        "-vf", "scale=1600:1600:force_original_aspect_ratio=decrease,scale=trunc(iw/2)*2:trunc(ih/2)*2",
+        "-q:v", "23",
         str(dest),
     ])
 

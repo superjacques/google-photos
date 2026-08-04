@@ -39,7 +39,10 @@ def compress(source, destination, duration, cap_bytes, max_edge):
     target_bytes = int(cap_bytes * 0.94)
     video_bitrate = max(80_000, int(target_bytes * 8 / duration - 48_000))
     video_bitrate = min(video_bitrate, 2_500_000)
-    scale = f"scale={max_edge}:{max_edge}:force_original_aspect_ratio=decrease"
+    scale = (
+        f"scale={max_edge}:{max_edge}:force_original_aspect_ratio=decrease,"
+        "scale=trunc(iw/2)*2:trunc(ih/2)*2"
+    )
     temp = destination.with_name(f".{destination.name}.recompress.tmp.mp4")
     try:
         for attempt in range(1, 6):

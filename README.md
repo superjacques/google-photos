@@ -69,6 +69,7 @@ Run the numbered scripts in this order:
     scripts/10-reconcile-compressed.py
     scripts/11-cleanup-unknown-year.py
     scripts/12-recompress-videos.py
+    scripts/13-recompress-photos.py
 
 `scripts/2-inventory-standalone.py` is a non-cached inventory alternative. It is
 kept for manual use, but is not part of the normal run sequence.
@@ -180,6 +181,18 @@ above. It previews by default and writes `reports/video-recompression-12.csv`:
 
     scripts/12-recompress-videos.py
     scripts/12-recompress-videos.py --apply
+
+### scripts/13-recompress-photos.py
+
+Recompresses photos under `4.compressed/` with a 1600px maximum long edge,
+preserving aspect ratio and using medium JPEG quality. It previews by default:
+
+    scripts/13-recompress-photos.py
+    scripts/13-recompress-photos.py --apply
+
+Use `--reencode-all` to apply the medium-quality JPEG settings to every photo,
+not only photos exceeding the long-edge limit. The report is written to
+`reports/photo-recompression-13.csv`.
 
 
 ### scripts/9-prune-prefix-duplicates.py
