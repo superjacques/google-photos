@@ -4,10 +4,65 @@ import csv
 import hashlib
 import re
 import shutil
+import subprocess
+from datetime import datetime
 from pathlib import Path
 
 
 IMG_PREFIX = re.compile(r"^IMG[-_]", re.IGNORECASE)
+DATE_PREFIX = re.compile(r"^\d{8}-")
+
+
+def parse_date(value):
+    if not value:
+        return None
+    text = str(value).strip()
+    for candidate in (text, text.replace("Z", "+00:00")):
+        for fmt in (
+            "%Y:%m:%d %H:%M:%S",
+            "%Y-%m-%d %H:%M:%S",
+            "%Y-%m-%dT%H:%M:%S%z",
+            "%Y-%m-%dT%H:%M:%S",
+        ):
+            try:
+                return datetime.strptime(candidate, fmt)
+            except ValueError:
+                pass
+    return None
+
+
+def date_taken(path):
+    if path.suffix.lower() in {".jpg", ".jpeg", ".png", ".heic", ".heif"}:
+        try:
+            from PIL import Image
+
+            with Image.open(path) as image:
+                exif = image.getexif()
+                for tag in (36867, 306, 36868):
+                    parsed = parse_date(exif.get(tag))
+                    if parsed:
+                        return parsed
+        except Exception:
+            pass
+
+    if path.suffix.lower() in {".mp4", ".mov", ".3gp", ".m4v"}:
+        result = subprocess.run(
+            [
+                "ffprobe", "-v", "error",
+                "-show_entries", "format_tags=creation_time:stream_tags=creation_time",
+                "-of", "default=nw=1:nk=1",
+                str(path),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        for line in result.stdout.splitlines():
+            parsed = parse_date(line)
+            if parsed:
+                return parsed
+
+    return None
 
 
 def unique_destination(destination, source):
@@ -57,7 +112,11 @@ def main():
     rows = []
     counts = {}
     for source in sorted(path for path in unknown_year.iterdir() if path.is_file()):
-        normalized_name = IMG_PREFIX.sub("", source.name)
+        taken = date_taken(source)
+        cleaned_name = IMG_PREFIX.sub("", source.name)
+        if taken and not DATE_PREFIX.match(cleaned_name):
+            cleaned_name = f"{taken:%Y%m%d}-{cleaned_name}"
+        normalized_name = cleaned_name
         year_text = normalized_name[:4]
         try:
             year = int(year_text)
@@ -74,7 +133,7 @@ def main():
         elif normalized_name != source.name:
             destination = unique_destination(unknown_year / normalized_name, source)
             action = "normalize" if args.apply else "would-normalize"
-            reason = "IMG prefix stripped; no target year recognized"
+            reason = "date/prefix normalized; no target year recognized"
         else:
             rows.append({
                 "action": "skip",
@@ -95,6 +154,7 @@ def main():
             "action": action,
             "reason": reason,
             "year": str(year) if year is not None and args.start_year <= year <= args.end_year else "",
+            "date_taken": taken.strftime("%Y-%m-%d") if taken else "",
             "source": str(source),
             "target": str(destination),
             "bytes": destination.stat().st_size if args.apply else source.stat().st_size,
@@ -105,7 +165,7 @@ def main():
     with report.open("w", encoding="utf-8", newline="") as output:
         writer = csv.DictWriter(
             output,
-            fieldnames=["action", "reason", "year", "source", "target", "bytes"],
+            fieldnames=["action", "reason", "year", "date_taken", "source", "target", "bytes"],
         )
         writer.writeheader()
         writer.writerows(rows)
