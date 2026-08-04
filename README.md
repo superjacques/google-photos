@@ -68,6 +68,7 @@ Run the numbered scripts in this order:
     scripts/9-prune-prefix-duplicates.py
     scripts/10-reconcile-compressed.py
     scripts/11-cleanup-unknown-year.py
+    scripts/12-recompress-videos.py
 
 `scripts/2-inventory-standalone.py` is a non-cached inventory alternative. It is
 kept for manual use, but is not part of the normal run sequence.
@@ -127,12 +128,10 @@ Images:
 
 Videos:
 
-- Videos should also be considered for compression.
-- Small videos should be copied unchanged.
-- Large videos should be compressed when above a size, bitrate, or resolution threshold.
-- Starting rule to test: compress videos above 25 MB, above 1080p, or with obviously high bitrate.
+- Preserve aspect ratio with a maximum long edge of 960 pixels.
+- Videos up to 60 seconds target a maximum of 5 MB.
+- Videos longer than 60 seconds target a maximum of 10 MB.
 - Prefer compatible MP4 output.
-- Video compression must start with a small sample before processing everything.
 
 ## Current Status and Next Step
 
@@ -173,6 +172,14 @@ filename. It is dry-run by default:
 
 Files whose first four characters are not a target year are left in place and
 listed in `reports/unknown-year-cleanup.csv`.
+
+### scripts/12-recompress-videos.py
+
+Recompresses the existing videos under `4.compressed/` with the video policy
+above. It previews by default and writes `reports/video-recompression-12.csv`:
+
+    scripts/12-recompress-videos.py
+    scripts/12-recompress-videos.py --apply
 
 
 ### scripts/9-prune-prefix-duplicates.py
