@@ -92,7 +92,7 @@ def human_bytes(n: int) -> str:
 
 def main():
     parser = argparse.ArgumentParser(description="Inventory Google Takeout photo exports.")
-    parser.add_argument("--base", default=str(Path.home() / "backups-4TB" / "Photos"))
+    parser.add_argument("--base", default="/mnt/backups-4TB/Photos")
     parser.add_argument("--hash", action="store_true", help="Calculate SHA-256 hashes and exact duplicates.")
     args = parser.parse_args()
 

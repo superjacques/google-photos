@@ -5,7 +5,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-BASE = Path("/home/jacques/backups-4TB/Photos")
+BASE = Path("/mnt/backups-4TB/Photos")
 MASTER = BASE / "3.master"
 OUT = BASE / "4.compressed"
 REPORT = BASE / "reports" / "compressed-build-manifest.csv"

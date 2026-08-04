@@ -3,7 +3,7 @@ import csv
 import subprocess
 from pathlib import Path
 
-BASE = Path("/home/jacques/backups-4TB/Photos")
+BASE = Path("/mnt/backups-4TB/Photos")
 MASTER = BASE / "3.master"
 OUT = BASE / "4.compressed-sample"
 REPORT = BASE / "reports" / "compression-sample.csv"

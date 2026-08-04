@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE="${1:-$HOME/backups-4TB/Photos}"
+BASE="${1:-/mnt/backups-4TB/Photos}"
 REPORT_DIR="$BASE/reports"
 REPORT="$REPORT_DIR/status-$(date +%Y%m%d-%H%M%S).txt"
 

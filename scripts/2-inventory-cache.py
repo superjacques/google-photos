@@ -153,7 +153,7 @@ def existing_cache(db, rel_path):
 
 def main():
     parser = argparse.ArgumentParser(description="Cached Google Takeout inventory scanner.")
-    parser.add_argument("--base", default=str(Path.home() / "backups-4TB" / "Photos"))
+    parser.add_argument("--base", default="/mnt/backups-4TB/Photos")
     parser.add_argument("--hash", action="store_true", help="Calculate SHA-256 hashes. Cached if unchanged.")
     parser.add_argument("--rehash", action="store_true", help="Force rehash even if cached.")
     args = parser.parse_args()

@@ -2,7 +2,7 @@
 set -euo pipefail
 shopt -s nullglob
 
-BASE="${BASE:-$HOME/backups-4TB/Photos}"
+BASE="${BASE:-/mnt/backups-4TB/Photos}"
 DOWNLOADS="${DOWNLOADS:-$HOME/Downloads}"
 ZIP_NAME="${1:-}"
 ACCOUNT_FOLDER="${2:-}"
@@ -19,7 +19,7 @@ fi
 DEST="$BASE/1.zips/$ZIP_NAME"
 EXTRACT_DIR="$BASE/2.extracted/$ACCOUNT_FOLDER"
 LOG="$BASE/reports/1-ingest-takeout-zip.log"
-STATUS_SCRIPT="$BASE/scripts/photo-status.sh"
+STATUS_SCRIPT="$BASE/scripts/0-photo-status.sh"
 INVENTORY_SCRIPT="$BASE/scripts/2-inventory-cache.py"
 
 {

@@ -6,7 +6,7 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser(description="Verify deduplicated master build against manifest.")
-    parser.add_argument("--base", default=str(Path.home() / "backups-4TB" / "Photos"))
+    parser.add_argument("--base", default="/mnt/backups-4TB/Photos")
     args = parser.parse_args()
 
     base = Path(args.base).expanduser().resolve()

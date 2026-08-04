@@ -4,7 +4,7 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
-BASE = Path("/home/jacques/backups-4TB/Photos")
+BASE = Path("/mnt/backups-4TB/Photos")
 TARGET = BASE / "4.compressed"
 REPORT = BASE / "reports" / "prefix-duplicate-prune.csv"
 

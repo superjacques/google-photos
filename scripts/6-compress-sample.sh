@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE="${1:-/home/jacques/backups-4TB/Photos}"
+BASE="${1:-/mnt/backups-4TB/Photos}"
 MASTER="$BASE/3.master"
 OUT="$BASE/4.compressed-sample"
 REPORT="$BASE/reports/compression-sample.csv"

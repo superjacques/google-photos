@@ -49,7 +49,7 @@ def unique_dest(master, folder, filename, sha):
 
 def main():
     parser = argparse.ArgumentParser(description="Build deduplicated master photo library.")
-    parser.add_argument("--base", default=str(Path.home() / "backups-4TB" / "Photos"))
+    parser.add_argument("--base", default="/mnt/backups-4TB/Photos")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
