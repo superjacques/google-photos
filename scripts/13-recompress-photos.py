@@ -11,6 +11,11 @@ from pathlib import Path
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".heic", ".heif"}
 
 
+def target_dimensions(width, height, max_edge):
+    scale = min(1.0, max_edge / max(width, height))
+    return max(2, int(width * scale) // 2 * 2), max(2, int(height * scale) // 2 * 2)
+
+
 def dimensions(path):
     result = subprocess.run([
         "ffprobe", "-v", "error", "-select_streams", "v:0",
@@ -78,6 +83,13 @@ def main():
         try:
             width, height = dimensions(source)
             needs = args.reencode_all or max(width, height) > args.max_long_edge
+            target_width, target_height = target_dimensions(width, height, args.max_long_edge)
+            folder = source.relative_to(compressed).parent.as_posix() or "."
+            print(
+                f"[{folder}] {source.name} | {width}x{height} -> {target_width}x{target_height} | "
+                f"{source.stat().st_size / 1048576:.2f} MB | {'recompress' if needs else 'keep'}",
+                flush=True,
+            )
             if not needs:
                 counts["keep"] = counts.get("keep", 0) + 1
                 rows.append({"action": "keep", "status": "ok", "source": str(source),
@@ -108,6 +120,8 @@ def main():
                 "max_long_edge": args.max_long_edge, "original_bytes": "",
                 "output_bytes": output_bytes})
         except Exception as error:
+            folder = source.relative_to(compressed).parent.as_posix() or "."
+            print(f"[{folder}] {source.name} | ERROR: {error}", flush=True)
             counts["failed"] = counts.get("failed", 0) + 1
             rows.append({"action": "failed", "status": str(error), "source": str(source),
                 "output": "", "width": "", "height": "", "max_long_edge": args.max_long_edge,

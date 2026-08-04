@@ -10,6 +10,11 @@ from pathlib import Path
 VIDEO_EXTS = {".mp4", ".mov", ".3gp", ".m4v", ".avi", ".mkv", ".webm"}
 
 
+def target_dimensions(width, height, max_edge):
+    scale = min(1.0, max_edge / max(width, height))
+    return max(2, int(width * scale) // 2 * 2), max(2, int(height * scale) // 2 * 2)
+
+
 def probe(path):
     result = subprocess.run([
         "ffprobe", "-v", "error", "-select_streams", "v:0",
@@ -93,6 +98,14 @@ def main():
             cap_mb = args.short_max_mb if duration <= args.short_seconds else args.long_max_mb
             cap_bytes = int(cap_mb * 1024 * 1024)
             needs = source.stat().st_size > cap_bytes or max(width, height) > args.max_long_edge
+            target_width, target_height = target_dimensions(width, height, args.max_long_edge)
+            folder = source.relative_to(compressed).parent.as_posix() or "."
+            print(
+                f"[{folder}] {source.name} | {width}x{height} -> {target_width}x{target_height} | "
+                f"{source.stat().st_size / 1048576:.2f} MB -> <={cap_mb:.0f} MB | "
+                f"{'recompress' if needs else 'keep'}",
+                flush=True,
+            )
             if not needs:
                 action = "keep"
                 counts[action] = counts.get(action, 0) + 1
@@ -130,6 +143,8 @@ def main():
                 "original_bytes": "", "output_bytes": output_bytes, "attempts": attempts,
                 "video_bitrate": video_bitrate, "audio_bitrate": audio_bitrate})
         except Exception as error:
+            folder = source.relative_to(compressed).parent.as_posix() or "."
+            print(f"[{folder}] {source.name} | ERROR: {error}", flush=True)
             counts["failed"] = counts.get("failed", 0) + 1
             rows.append({"action": "failed", "status": str(error), "source": str(source),
                 "output": "", "duration_seconds": "", "width": "", "height": "",
