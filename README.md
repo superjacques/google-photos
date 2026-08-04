@@ -67,6 +67,7 @@ Run the numbered scripts in this order:
     scripts/8-finalize-compressed.py
     scripts/9-prune-prefix-duplicates.py
     scripts/10-reconcile-compressed.py
+    scripts/11-cleanup-unknown-year.py
 
 `scripts/2-inventory-standalone.py` is a non-cached inventory alternative. It is
 kept for manual use, but is not part of the normal run sequence.
@@ -156,6 +157,19 @@ It produces:
 The next step is to account for the 16,238 unexplained missing outputs before
 using `4.compressed/` as the final upload set. Do not delete anything from
 `1.zips/`, `2.extracted/`, or the verified `3.master/`.
+
+### scripts/11-cleanup-unknown-year.py
+
+Optional cleanup for files remaining directly under `4.compressed/unknown-year`.
+It strips a leading `IMG-`, recognizes years from the first four filename
+characters, and moves files dated 2010 through 2026 into the matching year
+folder. It is dry-run by default:
+
+    scripts/11-cleanup-unknown-year.py
+    scripts/11-cleanup-unknown-year.py --apply
+
+Files whose first four characters are not a target year are left in place and
+listed in `reports/unknown-year-cleanup.csv`.
 
 
 ### scripts/9-prune-prefix-duplicates.py
